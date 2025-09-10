@@ -9,6 +9,7 @@ import (
 	"syscall"
 	"time"
 
+	"network-monitor/internal/database"
 	"network-monitor/internal/server"
 )
 
@@ -29,6 +30,9 @@ func gracefulShutdown(apiServer *http.Server, done chan bool) {
 	if err := apiServer.Shutdown(ctx); err != nil {
 		log.Printf("Server forced to shutdown with error: %v", err)
 	}
+
+	// Close the database connection
+	database.CloseDBClient()
 
 	log.Println("Server exiting")
 

@@ -40,7 +40,7 @@ func (s *Server) HelloWorldHandler(c *gin.Context) {
 }
 
 func (s *Server) healthHandler(c *gin.Context) {
-	c.JSON(http.StatusOK, s.db.Health())
+	c.JSON(http.StatusOK, true)
 }
 
 func (s *Server) websocketHandler(c *gin.Context) {

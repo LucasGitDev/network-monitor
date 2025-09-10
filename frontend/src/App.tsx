@@ -1,15 +1,23 @@
-import { useState } from 'react'
+import { useState } from "react";
 
 function App() {
-  const [count, setCount] = useState(0)
-  const [message, setMessage] = useState<string>('')
+  const [count, setCount] = useState(0);
+  const [message, setMessage] = useState<string>("");
 
   const fetchData = () => {
-    fetch('http://localhost:8080/')
-      .then(response => response.text())
-      .then(data => setMessage(data))
-      .catch(error => console.error('Error fetching data:', error))
-  }
+    if (count % 2 === 0) {
+      fetch("http://localhost:8080/")
+        .then((response) => response.text())
+        .then((data) => setMessage(data))
+        .catch((error) => console.error("Error fetching data:", error));
+      return;
+    }
+
+    fetch("http://localhost:8080/health")
+      .then((response) => response.text())
+      .then((data) => setMessage(data))
+      .catch((error) => console.error("Error fetching data:", error));
+  };
 
   return (
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
@@ -19,7 +27,8 @@ function App() {
             Welcome to Vite + React
           </h1>
           <p className="text-gray-600">
-            Get started by editing <code className="text-sm bg-gray-100 p-1 rounded">src/App.tsx</code>
+            Get started by editing{" "}
+            <code className="text-sm bg-gray-100 p-1 rounded">src/App.tsx</code>
           </p>
         </div>
 
@@ -31,7 +40,7 @@ function App() {
             >
               Count is {count}
             </button>
-            
+
             <button
               onClick={fetchData}
               className="block w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-md transition-colors"
@@ -53,7 +62,7 @@ function App() {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
